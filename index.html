@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexta Studio – The Rail | Dark Nordic Streetwear Lookbook</title>
+<meta name="description" content="Browse the Vexta Studio rail: dark streetwear tees, sweatshirts, crop tops and jackets, made to order in Europe and shipped worldwide.">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#1c1d21 0%,#09090b 60%);color:#e9e9ec;font-family:Jost,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 32px}
+.logo{font-family:'UnifrakturCook',serif;font-size:30px;letter-spacing:1px;background:linear-gradient(180deg,#fff,#8d9198 55%,#e6e7ea);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.shopall{font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid #3a3c42;padding:12px 20px}
+.shopall:hover{background:#e9e9ec;color:#09090b}
+.intro{text-align:center;padding:24px 20px 8px}
+.intro h1{font-family:'UnifrakturCook',serif;font-size:clamp(42px,7vw,78px);font-weight:700;background:linear-gradient(180deg,#fff 10%,#7e828a 55%,#d9dade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#9a9ea6;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-top:10px}
+.stage{position:relative;margin:40px auto 0;max-width:1400px;padding:0 24px;overflow-x:auto;scrollbar-width:thin}
+.rail-wrap{position:relative;min-width:max-content;padding:0 40px 60px}
+.rail{position:absolute;top:22px;left:0;right:0;height:10px;border-radius:6px;background:linear-gradient(180deg,#f4f5f7,#8b8f96 50%,#3b3d42);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.rail::before,.rail::after{content:"";position:absolute;top:-22px;width:10px;height:42px;background:linear-gradient(90deg,#55585e,#d2d4d8,#55585e);border-radius:3px}
+.rail::before{left:30px}.rail::after{right:30px}
+.items{display:flex;gap:34px;padding-top:22px}
+.item{width:220px;flex:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;background:none;border:0;color:inherit;font:inherit}
+.item:nth-child(2n){animation-delay:-2s}.item:nth-child(3n){animation-delay:-4s}
+.item:hover,.item:focus-visible{animation:swing 1.1s ease-out;outline:none}
+.item:focus-visible .garment{filter:drop-shadow(0 0 18px rgba(255,255,255,.35))}
+@keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+@keyframes swing{0%{transform:rotate(0)}20%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.hook{width:26px;height:30px;border:3px solid #c9ccd1;border-bottom:none;border-radius:14px 14px 0 0;margin-top:-6px}
+.hanger{width:150px;height:22px;position:relative;margin-top:-2px}
+.hanger::before{content:"";position:absolute;inset:0;border-top:3px solid #b9bcc2;border-left:3px solid transparent;border-right:3px solid transparent;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,transparent 60%,#b9bcc2 60%,#b9bcc2 75%,transparent 75%)}
+.garment{width:210px;height:220px;object-fit:contain;object-position:top;margin-top:-6px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.7));transition:filter .3s,transform .3s}
+.item:hover .garment{filter:drop-shadow(0 0 22px rgba(255,255,255,.25)) drop-shadow(0 18px 26px rgba(0,0,0,.7));transform:scale(1.04)}
+.tag{margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#c9ccd1}
+.type{font-size:12px;color:#7c8088;margin-top:2px}
+.hint{text-align:center;color:#6d7178;font-size:13px;letter-spacing:.12em;margin:10px 0 40px}
+.panel{position:fixed;inset:0;background:rgba(5,5,7,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.panel.open{display:flex}
+.card{background:#111215;border:1px solid #2b2d33;max-width:760px;width:100%;display:flex;flex-wrap:wrap;gap:28px;padding:32px;position:relative;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card img{flex:1 1 260px;max-width:320px;width:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.7))}
+.info{flex:1 1 260px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.info h2{font-family:'UnifrakturCook',serif;font-size:42px;font-weight:700;background:linear-gradient(180deg,#fff,#8d9198 60%,#e6e7ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.info .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8b8f97}
+.info p{color:#b5b8bf;line-height:1.7;font-weight:300}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:#e9e9ec;color:#09090b;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-top:6px}
+.buy:hover{background:#fff}
+.close{position:absolute;top:12px;right:14px;width:44px;height:44px;background:none;border:0;color:#c9ccd1;font-size:28px;cursor:pointer}
+footer{text-align:center;color:#6d7178;font-size:13px;padding:30px 20px 50px;letter-spacing:.08em}
+footer a{color:#c9ccd1}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="https://www.vexta.studio">Vexta Studio</a>
+<a class="shopall" href="https://www.vexta.studio/category/all-products">Shop all</a>
+</header>
+
+<section class="intro">
+<h1>The Rail</h1>
+<p>Dark Nordic streetwear · Made to order in Europe</p>
+</section>
+
+<div class="stage">
+<div class="rail-wrap">
+<div class="rail" aria-hidden="true"></div>
+<div class="items" id="items"></div>
+</div>
+</div>
+<p class="hint">Hover to swing · click to view · scroll sideways for more</p>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pname">
+<div class="card">
+<button class="close" id="close" aria-label="Close">×</button>
+<img id="pimg" src="" alt="">
+<div class="info">
+<span class="k" id="ptype"></span>
+<h2 id="pname"></h2>
+<p id="pdesc"></p>
+<a class="buy" id="plink" href="#">Shop now</a>
+</div>
+</div>
+</div>
+
+<footer>Made to order in Europe · Shipped worldwide from Oulu, Finland · <a href="https://www.vexta.studio">vexta.studio</a></footer>
+
+<script>
+// Edit names, descriptions and links here. Replace each link with the product's own page on vexta.studio.
+const SHOP = "https://www.vexta.studio/category/all-products";
+const products = [
+  {img:"savage",      name:"Savage",      type:"Oversized tee",  desc:"A chrome tiger breaking through lightning, with bold gothic lettering.", link:SHOP},
+  {img:"player-one",  name:"Player One",  type:"Oversized tee",  desc:"A silver game controller wrapped in barbed thorns. For gamers who play dark.", link:SHOP},
+  {img:"untamed-fox", name:"Untamed",     type:"Sweatshirt",     desc:"A wild fox glowing in neon pink, purple and teal, rising into the northern lights.", link:SHOP},
+  {img:"afterlife",   name:"Afterlife",   type:"Crop top",       desc:"A V-neck crop top with striped trim and chrome winged Afterlife lettering.", link:SHOP},
+  {img:"fallen",      name:"Fallen",      type:"Cropped jacket", desc:"A black cropped jacket with a small silver winged Fallen emblem on the chest.", link:SHOP},
+  {img:"vexta-owl",   name:"Vexta Owl",   type:"Tee",            desc:"A neon owl wearing headphones, wrapped in smoke, above chrome Vexta lettering.", link:SHOP},
+  {img:"unbothered",  name:"Unbothered",  type:"Oversized tee",  desc:"Holographic Unbothered lettering above a laid-back character. Chill, but sharp.", link:SHOP}
+];
+
+const items = document.getElementById("items");
+products.forEach((p,i)=>{
+  const b = document.createElement("button");
+  b.className = "item";
+  b.setAttribute("aria-label", `View ${p.name} ${p.type}`);
+  b.innerHTML = `<div class="hook"></div><div class="hanger"></div>
+    <img class="garment" src="images/${p.img}.png" alt="Vexta Studio ${p.name} ${p.type.toLowerCase()}" loading="lazy">
+    <span class="tag">${p.name}</span><span class="type">${p.type}</span>`;
+  b.addEventListener("click", ()=>openCard(i));
+  items.appendChild(b);
+});
+
+const panel = document.getElementById("panel");
+let lastFocus = null;
+function openCard(i){
+  const p = products[i];
+  lastFocus = document.activeElement;
+  pimg.src = `images/${p.img}.png`; pimg.alt = `Vexta Studio ${p.name} ${p.type.toLowerCase()}`;
+  ptype.textContent = p.type; pname.textContent = p.name; pdesc.textContent = p.desc; plink.href = p.link;
+  panel.classList.add("open"); document.getElementById("close").focus();
+}
+function closeCard(){ panel.classList.remove("open"); if(lastFocus) lastFocus.focus(); }
+document.getElementById("close").addEventListener("click", closeCard);
+panel.addEventListener("click", e=>{ if(e.target===panel) closeCard(); });
+panel.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCard(); });
+</script>
+</body>
+</html>
