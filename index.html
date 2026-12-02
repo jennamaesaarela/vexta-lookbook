@@ -51,12 +51,14 @@ header{display:flex;justify-content:space-between;align-items:center;padding:24p
 .close{position:absolute;top:12px;right:14px;width:44px;height:44px;background:none;border:0;color:#c9ccd1;font-size:28px;cursor:pointer}
 footer{text-align:center;color:#6d7178;font-size:13px;padding:30px 20px 50px;letter-spacing:.08em}
 footer a{color:#c9ccd1}
+body.embed header,body.embed footer{display:none}
+body.embed .intro{padding-top:36px}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="https://www.vexta.studio">Vexta Studio</a>
-<a class="shopall" href="https://www.vexta.studio/category/all-products">Shop all</a>
+<a class="logo" target="_top" href="https://www.vexta.studio">Vexta Studio</a>
+<a class="shopall" target="_top" href="https://www.vexta.studio/category/all-products">Shop all</a>
 </header>
 
 <section class="intro">
@@ -80,7 +82,7 @@ footer a{color:#c9ccd1}
 <span class="k" id="ptype"></span>
 <h2 id="pname"></h2>
 <p id="pdesc"></p>
-<a class="buy" id="plink" href="#">Shop now</a>
+<a class="buy" id="plink" href="#" target="_top">Shop now</a>
 </div>
 </div>
 </div>
@@ -88,16 +90,17 @@ footer a{color:#c9ccd1}
 <footer>Made to order in Europe · Shipped worldwide from Oulu, Finland · <a href="https://www.vexta.studio">vexta.studio</a></footer>
 
 <script>
+if(new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");
 // Edit names, descriptions and links here. Replace each link with the product's own page on vexta.studio.
 const SHOP = "https://www.vexta.studio/category/all-products";
 const products = [
-  {img:"savage",      name:"Savage",      type:"Oversized tee",  desc:"A chrome tiger breaking through lightning, with bold gothic lettering.", link:SHOP},
-  {img:"player-one",  name:"Player One",  type:"Oversized tee",  desc:"A silver game controller wrapped in barbed thorns. For gamers who play dark.", link:SHOP},
-  {img:"untamed-fox", name:"Untamed",     type:"Sweatshirt",     desc:"A wild fox glowing in neon pink, purple and teal, rising into the northern lights.", link:SHOP},
-  {img:"afterlife",   name:"Afterlife",   type:"Crop top",       desc:"A V-neck crop top with striped trim and chrome winged Afterlife lettering.", link:SHOP},
-  {img:"fallen",      name:"Fallen",      type:"Cropped jacket", desc:"A black cropped jacket with a small silver winged Fallen emblem on the chest.", link:SHOP},
-  {img:"vexta-owl",   name:"Vexta Owl",   type:"Tee",            desc:"A neon owl wearing headphones, wrapped in smoke, above chrome Vexta lettering.", link:SHOP},
-  {img:"unbothered",  name:"Unbothered",  type:"Oversized tee",  desc:"Holographic Unbothered lettering above a laid-back character. Chill, but sharp.", link:SHOP}
+  {img:"savage",      name:"Savage",      type:"Oversized tee",  desc:"A chrome tiger breaking through lightning, with bold gothic lettering.", link:"https://www.vexta.studio/product-page/vexta-savage-graphic-tee"},
+  {img:"player-one",  name:"Player One",  type:"Oversized tee",  desc:"A silver game controller wrapped in barbed thorns. For gamers who play dark.", link:"https://www.vexta.studio/product-page/player-one-men-s-regular-performance-t-shirt"},
+  {img:"untamed-fox", name:"Untamed",     type:"Sweatshirt",     desc:"A wild fox glowing in neon pink, purple and teal, rising into the northern lights.", link:"https://www.vexta.studio/product-page/untamed-neon-fox-crewneck-sweatshirt"},
+  {img:"afterlife",   name:"Afterlife",   type:"Crop top",       desc:"A V-neck crop top with striped trim and chrome winged Afterlife lettering.", link:"https://www.vexta.studio/product-page/afterlife-womens-color-block-v-neck-crop-t-shirt"},
+  {img:"fallen",      name:"Fallen",      type:"Cropped jacket", desc:"A black cropped jacket with a small silver winged Fallen emblem on the chest.", link:"https://www.vexta.studio/product-page/vexta-winged-cropped-canvas-jacket"},
+  {img:"vexta-owl",   name:"Vexta Owl",   type:"Tee",            desc:"A neon owl wearing headphones, wrapped in smoke, above chrome Vexta lettering.", link:"https://www.vexta.studio/product-page/vexta-neon-owl-headphones-t-shirt"},
+  {img:"unbothered",  name:"Unbothered",  type:"Oversized tee",  desc:"Holographic Unbothered lettering above a laid-back character. Chill, but sharp.", link:"https://www.vexta.studio/product-page/vexta14-unisex-seamless-cotton-t-shirt"}
 ];
 
 const items = document.getElementById("items");
